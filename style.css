@@ -74,3 +74,9 @@ button:hover {
 #options button:hover {
     background: #bfdbfe;
 }
+
+@media (max-width: 600px){
+    #result-section {
+        display:flex;
+    }
+}

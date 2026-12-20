@@ -207,7 +207,7 @@ restartBtn.addEventListener("click", () => {
     currentQuestion = 0;
     score = 0;
 
-    resultSection.style.display = "none";
+    revisionSection.style.display = "none";
     welcomeSection.style.display = "block";
 });
 

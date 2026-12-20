@@ -115,15 +115,4 @@ button:hover {
         width: 100%;
     }
  
-    #question{
-        position:relative;
-        padding:24px;
-    }
-
-    .star-btn {
-        position:absolute;
-        top: 5px;
-        right: 5px;
-    }
-
 }

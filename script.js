@@ -82,7 +82,7 @@ function showQuestion() {
     startBtn.style.cursor = "pointer";
 
     starBtn.style.position = "absolute";
-    starBtn.top = "0";
+    starBtn.style.top = "0";
     starBtn.style.right = "0";
 
 

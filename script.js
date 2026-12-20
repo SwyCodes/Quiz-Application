@@ -100,7 +100,7 @@ function showQuestion() {
 
         } else {
             savedQuestions.push(currentQuestion);
-            savedBtn.textContent = "⭐";
+            starBtn.textContent = "⭐";
         }
         
         localStorage.setItem(

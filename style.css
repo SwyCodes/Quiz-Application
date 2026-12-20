@@ -111,7 +111,19 @@ button:hover {
         padding: 12px;
     }
 
-    #otions button {
+    #options button {
         width: 100%;
     }
+ 
+    #question{
+        position:relative;
+        padding:24px;
+    }
+
+    .star-btn {
+        position:absolute;
+        top: 5px;
+        right: 5px;
+    }
+
 }

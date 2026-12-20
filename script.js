@@ -71,6 +71,8 @@ function showQuestion() {
 
     const starBtn = document.createElement ("button");
 
+    starBtn.textContent = savedQuestions.includes(currentQuestion)?"⭐":"☆";
+
     starBtn.classList.add("star-btn");
     starBtn.style.background = "transparent";
     starBtn.style.border = "none";
@@ -85,19 +87,27 @@ function showQuestion() {
 
 
     
-    starBtn.textContent = "☆";
+    
     starBtn.addEventListener("click" , () => {
-    starBtn.textContent = 
-    starBtn.textContent === "☆"?"⭐":"☆";
 
-    if(starBtn.textContent === "⭐") {
-        savedQuestions.push(currentQuestion);
-    }
+        if(savedQuestions.includes(currentQuestion)) {
 
-    localStorage.setItem(
-        "savedQuestions",
-        JSON.stringify(savedQuestions)
-    );
+            savedQuestions = savedQuestions.filter(
+                index => index !== currentQuestion
+            );
+
+           starBtn.textContent = "☆";
+
+        } else {
+            savedQuestions.push(currentQuestion);
+            savedBtn.textContent = "⭐";
+        }
+        
+        localStorage.setItem(
+            "savedQuestions",
+            JSON.stringify(savedQuestions)
+        );
+
     });
     questionElement.appendChild(starBtn);
 
@@ -218,7 +228,7 @@ function showRevisionQuestions() {
 revisionBtn.addEventListener("click", ()=>{
     resultSection.style.display = "none";
     revisionSection.style.display = "block";
-    
+
     showRevisionQuestions();
 })
 

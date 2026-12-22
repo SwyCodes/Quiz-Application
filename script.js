@@ -33,6 +33,7 @@ let savedQuestions = JSON.parse(
 
 let currentQuestion = 0;
 let score = 0;
+let userAnswers = [];
 
 const welcomeSection = document.getElementById("welcome-section");
 const quizSection = document.getElementById("quiz-section");
@@ -123,12 +124,27 @@ function showQuestion() {
        
         optionsElement.appendChild(button);
        
+        if (userAnswers[currentQuestion] !== undefined) {
+
+    button.disabled = true;
+
+    if (option === q.answer) {
+        button.style.background = "#22c55e";
+        button.style.color = "white";
+    }
+
+    if (option === userAnswers[currentQuestion] && option !== q.answer) {
+        button.style.background = "#ef4444";
+        button.style.color = "white";
+    }
+}
     });
 }
 
 
 function checkAnswer(button, selectedOption) {
-
+    
+    userAnswers[currentQuestion] = selectedOption;
     const correctAnswer = questions[currentQuestion].answer;
 
     const allButtons = optionsElement.querySelectorAll("button");
@@ -206,6 +222,7 @@ restartBtn.addEventListener("click", () => {
 
     currentQuestion = 0;
     score = 0;
+    userAnswers = [];
 
     revisionSection.style.display = "none";
     welcomeSection.style.display = "block";
